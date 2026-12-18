@@ -1,0 +1,26 @@
+BURIE CAMPUS CUP - PHASE 2B INSTALLATION
+
+This phase adds automatic 7-team league fixture generation, match score/status editing, and a public live-score page that refreshes every 10 seconds.
+
+IMPORTANT BACKUP
+1. Stop before copying and make a backup of your current burie-campus-cup folder.
+2. Extract this ZIP.
+3. Copy the included admin/fixtures.php and admin/matches.php into your existing C:\xampp\htdocs\burie-campus-cup\admin\ folder.
+4. Copy live.php and live_data.php into C:\xampp\htdocs\burie-campus-cup\.
+5. Replace admin/dashboard.php and includes/header.php with the versions in this ZIP.
+6. Do NOT import the Phase 1 SQL again. Do NOT drop or recreate your database.
+
+USE
+1. Start Apache and MySQL in XAMPP.
+2. Log in: http://localhost/burie-campus-cup/admin/login.php
+3. Dashboard -> Generate Fixtures.
+4. Select the 2026 season and click Generate 21 fixtures. It only works if exactly seven active teams exist and no league fixtures already exist for that season.
+5. Dashboard -> Manage Scores. Set status to Live and update scores as the match progresses. Set Completed when the match ends.
+6. Public live scores: http://localhost/burie-campus-cup/live.php
+7. Public fixtures: http://localhost/burie-campus-cup/fixtures.php
+
+NOTES
+- Fixture generation creates 21 matches, each team plays each other team once, across 7 match weeks (one team has a bye each week).
+- It will not overwrite existing league fixtures. If you already generated fixtures, do not click generate again.
+- Standings count completed matches only. Live scores are visible on live.php and refresh automatically every 10 seconds.
+- This version does not yet implement semi-final/final automatic qualification or event-by-event goal logging.

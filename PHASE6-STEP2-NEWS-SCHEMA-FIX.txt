@@ -1,0 +1,29 @@
+BURIE CAMPUS CUP - PHASE 6 STEP 2 NEWS SCHEMA FIX
+=================================================
+
+WHY THIS FIX IS NEEDED
+The audit originally assumed the news table had title_en/title_am columns.
+Your installed Phase 5 migration creates a compatible news table with a single
+`title` column, so the audit failed with Unknown column 'title_en'.
+
+INSTALLATION
+1. Back up C:\xampp\htdocs\burie-campus-cup.
+2. Extract this ZIP.
+3. Copy the included burie-campus-cup folder contents into:
+   C:\xampp\htdocs\burie-campus-cup\
+4. Allow replacement of admin/data-integrity.php.
+5. Do not replace config/database.php.
+6. Do not run or import any SQL. No database changes are required.
+
+TEST
+Open:
+http://localhost/burie-campus-cup/admin/data-integrity.php
+
+The audit now inspects the actual news table columns and supports both:
+- `title` (Phase 5 migration schema)
+- `title_en` / `title_am` (original bilingual schema)
+It also skips the optional news-title check safely if no recognized columns exist.
+
+SAFETY
+This is a PHP-only read-only fix. It does not insert, update, delete, or alter
+any database records or tables. Do not import the original database reset SQL.

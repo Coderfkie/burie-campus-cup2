@@ -1,0 +1,10 @@
+.git
+.gitignore
+.env
+.env.*
+*.zip
+*.log
+*.sql
+database/
+config/database.php
+config/database.local.php

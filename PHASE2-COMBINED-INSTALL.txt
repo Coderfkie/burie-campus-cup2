@@ -1,0 +1,23 @@
+BURIE CAMPUS CUP - COMBINED PHASE 2 UPDATE
+
+BACK UP FIRST
+1. Copy your existing C:\xampp\htdocs\burie-campus-cup folder to a safe backup location.
+2. Extract this ZIP. Copy the included files/folders into your existing project folder and allow replacement. Do not replace config/database.php or import the original Phase 1 database SQL.
+
+FIX THE DEVELOPERS PAGE
+1. Start Apache and MySQL. Open http://localhost/phpmyadmin
+2. Select database burie_campus_cup. Open the Import tab.
+3. Import database/repair_developers.sql from this ZIP. This is safe: it creates the missing developers table and adds Eyob A and Fekadu F only if absent. It does not delete existing records.
+4. Visit http://localhost/burie-campus-cup/developers.php
+
+FIX PLAYER NAME VISIBILITY
+The updated admin/players.php includes explicit white-panel table text colors. Replace the existing admin/players.php with this file.
+
+NEXT STEP: FIXTURES AND LIVE SCORES
+1. Log in to /admin/login.php, then open the dashboard.
+2. Choose Generate Fixtures. Select the 2026 season and generate fixtures once. It requires exactly 7 active teams and creates 21 round-robin matches.
+3. Do not generate again if league fixtures already exist.
+4. Open Manage Scores to update match status and scores.
+5. Public live scores: /live.php (refreshes every 10 seconds).
+
+The dashboard now links to Manage Teams, Manage Players, Generate Fixtures, and Manage Scores.

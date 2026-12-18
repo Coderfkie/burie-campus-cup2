@@ -1,0 +1,17 @@
+BURIE CAMPUS CUP - PHASE 2A
+
+This update adds team and player management. It uses the existing Phase 1 database tables and does not drop or recreate any database tables.
+
+INSTALL
+1. Stop editing the old folder and make a backup copy of htdocs/burie-campus-cup first.
+2. Extract this ZIP.
+3. Copy the admin folder from this ZIP into your existing htdocs/burie-campus-cup folder. Choose Merge/Replace when Windows asks.
+4. Do NOT import the Phase 1 SQL again. Your existing database and admin accounts should remain untouched.
+5. Log in and open Admin Dashboard.
+6. Click Manage Teams or Manage Players.
+
+PAGES
+http://localhost/burie-campus-cup/admin/teams.php
+http://localhost/burie-campus-cup/admin/players.php
+
+Player limit: maximum 20 active players per team. Player removal is a soft deactivate so historical match records are not broken.

@@ -1,0 +1,61 @@
+BURIE CAMPUS CUP - PHASE 3 INSTALLATION
+======================================
+
+This update adds:
+- Full automatic league standings (MP, W, D, L, GF, GA, GD, Pts)
+- Season selector on the public standings page
+- Top-four qualification
+- Admin knockout management
+- Semi-final generation (1st vs 4th, 2nd vs 3rd)
+- Final creation from completed semi-final winners
+- Penalty score support for tied knockout matches
+- Public knockout bracket page
+
+IMPORTANT BACKUP
+1. Stop neither XAMPP service; keep Apache and MySQL running.
+2. Make a backup copy of C:\xampp\htdocs\burie-campus-cup.
+3. In phpMyAdmin, export the burie_campus_cup database as a backup.
+
+INSTALL FILES
+1. Extract this ZIP.
+2. Copy the contents of the included burie-campus-cup folder into:
+   C:\xampp\htdocs\burie-campus-cup\
+3. Allow replacement of the included files.
+4. KEEP your existing config/database.php. Do not overwrite it.
+5. Do not import burie_campus_cup.sql again.
+
+DATABASE MIGRATION (REQUIRED)
+1. Open http://localhost/phpmyadmin
+2. Select burie_campus_cup.
+3. Open the Import tab.
+4. Select database/phase3_knockout_migration.sql from this package.
+5. Click Go.
+This adds only home_penalties and away_penalties columns to matches.
+It does not delete teams, players, users, seasons, or matches.
+Run this migration once only. If MySQL says duplicate column, the migration was already applied; do not run it again.
+
+TEST
+1. Admin dashboard:
+   http://localhost/burie-campus-cup/admin/dashboard.php
+2. Public standings:
+   http://localhost/burie-campus-cup/standings.php
+3. Admin knockout management:
+   http://localhost/burie-campus-cup/admin/knockout.php
+4. Public knockout page:
+   http://localhost/burie-campus-cup/knockout.php
+
+WORKFLOW
+A. Finish all 21 league fixtures and set each match status to Completed.
+B. Open Admin > Knockout Management and select the existing 2026 season.
+C. Check the top-four table, then click Generate Semi-finals once.
+D. Open Manage Scores. Enter each semi-final score and set status to Completed.
+E. If a semi-final is tied, enter both penalty scores in the Penalties fields before saving.
+F. Return to Knockout Management and click Create Final from Semi-final Winners.
+G. The final appears on the public Knockout Stage page.
+
+NOTES
+- Only completed league matches count toward standings.
+- Ranking order: points, goal difference, goals scored.
+- Semi-finals and final are not included in league standings.
+- Do not click Generate Semi-finals more than once.
+- If teams are still tied on all three ranking criteria, manual tie-breaking is required before qualification.

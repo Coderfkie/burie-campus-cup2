@@ -1,0 +1,41 @@
+BURIE CAMPUS CUP - INITIAL SECURITY AUDIT
+==========================================
+
+Audited the uploaded burie-campus-cup(3).rar source archive.
+
+Findings addressed in this update:
+1. Authorization:
+   The previous require_admin() only checked for a user_id in the session.
+   It did not verify the current database account role or active status.
+   It now verifies the user record and allows only admin/super_admin.
+2. Session security:
+   Added strict session mode, cookie-only sessions, HttpOnly, SameSite=Lax,
+   HTTPS-aware Secure cookies, two-hour inactivity expiry, and periodic
+   session ID regeneration.
+3. Login:
+   Only active administrator roles can authenticate.
+4. Setup endpoint:
+   create_admins.php previously remained a public first-run account creator.
+   It now refuses to run once any user record exists.
+5. Logout:
+   Logout now uses POST with a CSRF token instead of a GET link.
+6. Private files:
+   Added Apache rules to deny direct access to config, database and includes.
+7. Upload execution:
+   Added Apache rules in upload folders to block PHP and other script types.
+8. Browser headers:
+   Added nosniff, frame, referrer and permissions policy headers.
+
+Existing protections observed:
+- PDO exception mode and native prepared statements are configured.
+- Most administrative write forms already use CSRF tokens.
+- User-provided values are commonly escaped with htmlspecialchars via e().
+- News and gallery image uploads use MIME/image validation and generated names.
+
+Limitations / follow-up:
+- This is a source-code hardening pass, not a penetration test.
+- Apache .htaccess rules depend on server configuration and do not apply to
+  Nginx. Confirm the hosting server actually enforces them.
+- Use HTTPS in production. Local HTTP is retained for XAMPP development.
+- Configure a non-root MySQL account with only the permissions the app needs.
+- Keep backups and test on the actual production host before launch.

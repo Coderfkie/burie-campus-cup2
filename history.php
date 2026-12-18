@@ -1,0 +1,11 @@
+<?php
+require_once __DIR__.'/config/database.php';
+$sql="SELECT s.id,s.name,s.year_label,s.status,m.id AS final_id,m.home_score,m.away_score,m.home_penalties,m.away_penalties,h.name AS home_name,a.name AS away_name,m.match_date
+      FROM seasons s LEFT JOIN matches m ON m.season_id=s.id AND m.stage='final' AND m.status='completed'
+      LEFT JOIN teams h ON h.id=m.home_team_id LEFT JOIN teams a ON a.id=m.away_team_id
+      ORDER BY s.year_label DESC,s.id DESC";
+$rows=$pdo->query($sql)->fetchAll(PDO::FETCH_ASSOC);$pageTitle='Tournament History';require __DIR__.'/includes/header.php';
+?>
+<section class="page-banner"><span class="eyebrow">EVERY SEASON. EVERY CHAMPION.</span><h1>Tournament History</h1><p>Burie Campus Cup champions and final results across seasons.</p></section><section class="section"><div class="history-grid">
+<?php foreach($rows as $r):?><article class="card history-card"><span class="eyebrow"><?=e($r['year_label'])?> SEASON</span><h2><?=e($r['name'])?></h2><?php if($r['final_id']):$hs=(int)$r['home_score'];$as=(int)$r['away_score'];$hp=$r['home_penalties']!==null?(int)$r['home_penalties']:null;$ap=$r['away_penalties']!==null?(int)$r['away_penalties']:null;$winnerKnown=($hs!==$as)||($hp!==null&&$ap!==null&&$hp!==$ap);$homeWon=$hs>$as||($hs===$as&&$hp!==null&&$ap!==null&&$hp>$ap);$champ=$homeWon?$r['home_name']:$r['away_name'];$runner=$homeWon?$r['away_name']:$r['home_name'];?><?php if($winnerKnown):?><p class="champion">🏆 Champion: <strong><?=e($champ)?></strong></p><p>Runner-up: <?=e($runner)?></p><?php else:?><p class="muted">The final is tied. Champion is not determined until penalty scores are entered.</p><?php endif;?><p>Final: <?=e($r['home_name'])?> <?= (int)$r['home_score']?> - <?= (int)$r['away_score']?> <?=e($r['away_name'])?></p><small><?=e($r['match_date']??'Final date not set')?></small><?php else:?><p class="muted">Champion not recorded yet.</p><p class="muted">Complete the season final match to add the champion here.</p><?php endif;?></article><?php endforeach;?>
+<?php if(!$rows):?><div class="empty-state"><h2>No seasons have been added yet</h2><p>When an administrator creates a season, it will appear here.</p></div><?php endif;?></div></section><?php require __DIR__.'/includes/footer.php';?>

@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /config/
+Disallow: /includes/
+Disallow: /database/
+Disallow: /assets/uploads/
+
+# Replace YOUR-DOMAIN with the real public domain before deployment.
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

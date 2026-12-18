@@ -1,0 +1,74 @@
+BURIE CAMPUS CUP - PHASE 6 SECURITY UPDATE
+==========================================
+
+This is a targeted security update for the uploaded project.
+It does NOT contain a database reset and requires NO SQL import.
+
+BEFORE INSTALLING
+1. Stop making changes to the project while copying the update.
+2. Back up this folder:
+   C:\xampp\htdocs\burie-campus-cup
+3. Export the burie_campus_cup database in phpMyAdmin as a backup.
+
+INSTALL
+1. Extract this ZIP.
+2. Open the included burie-campus-cup folder.
+3. Copy its contents into:
+   C:\xampp\htdocs\burie-campus-cup
+4. Allow replacement of the included files.
+5. Do NOT replace config/database.php.
+6. Do NOT import burie_campus_cup.sql or any migration SQL.
+
+WHAT THIS UPDATE FIXES
+- require_admin() now checks the current database account, active status,
+  and administrator role on every protected admin page.
+- Admin sessions use strict mode, HttpOnly and SameSite=Lax cookies.
+  Secure cookies are automatically enabled when the site runs over HTTPS.
+- Admin sessions expire after 2 hours of inactivity and rotate session IDs
+  periodically.
+- Login only accepts active admin and super_admin accounts.
+- Admin logout now requires a CSRF-protected POST request.
+- The one-time create_admins.php setup refuses to create accounts once any
+  user record exists. Since this project already has administrators, setup
+  should be closed.
+- Root Apache headers and directory rules protect private project folders.
+- Uploaded files are stored under folders with Apache rules preventing
+  script execution.
+
+TEST AFTER INSTALLING
+1. Open:
+   http://localhost/burie-campus-cup/
+   Confirm the public homepage works.
+2. Open:
+   http://localhost/burie-campus-cup/admin/login.php
+   Sign in with your existing administrator account.
+3. Open the admin dashboard and check:
+   Teams, Players, Fixtures, Manage Scores, Lineups, Match Events,
+   News Management and Gallery Management.
+4. Open:
+   http://localhost/burie-campus-cup/admin/create_admins.php
+   It should show that setup is closed because accounts already exist.
+   It must NOT create another account.
+5. Click Log out. You should return to Admin Login.
+6. Try opening:
+   http://localhost/burie-campus-cup/config/database.php
+   http://localhost/burie-campus-cup/database/burie_campus_cup.sql
+   Apache should deny direct access to these private resources.
+
+IMPORTANT
+- The .htaccess protections require Apache with AllowOverride enabled.
+  XAMPP normally supports .htaccess. On shared hosting, confirm the host
+  allows .htaccess and uses Apache. Nginx does not read .htaccess.
+- Keep HTTPS enabled on the public hosted website.
+- Do not share administrator passwords or upload the live database backup.
+- Delete admin/create_admins.php from the hosted server after confirming
+  administrator login works. The included one-time lock is an additional
+  safeguard, not a reason to keep setup scripts online.
+- This update does not change any teams, players, fixtures, scores, lineups,
+  match events, news, gallery items, or season records.
+
+SECURITY ITEMS STILL REQUIRED BEFORE PUBLIC DEPLOYMENT
+- Set a strong, unique MySQL password and use a least-privilege database user.
+- Confirm HTTPS and hosting backups.
+- Review hosting PHP/MySQL versions and file permissions.
+- Test the complete site on the actual hosting provider.

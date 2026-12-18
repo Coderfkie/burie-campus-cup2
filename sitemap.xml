@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <!-- Replace YOUR-DOMAIN with the real public domain before deployment. -->
+  <url><loc>https://YOUR-DOMAIN/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://YOUR-DOMAIN/teams.php</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN/fixtures.php</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://YOUR-DOMAIN/live.php</loc><changefreq>always</changefreq><priority>0.9</priority></url>
+  <url><loc>https://YOUR-DOMAIN/standings.php</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://YOUR-DOMAIN/knockout.php</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN/statistics.php</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR-DOMAIN/top-scorers.php</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://YOUR-DOMAIN/goalkeeper-stats.php</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN/match-history.php</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN/history.php</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN/news.php</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://YOUR-DOMAIN/gallery.php</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://YOUR-DOMAIN/developers.php</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+</urlset>

@@ -1,0 +1,33 @@
+BURIE CAMPUS CUP - PHASE 6 STEP 2: DATA INTEGRITY AUDIT
+=======================================================
+
+PURPOSE
+This update adds an administrator-only, READ-ONLY data integrity report.
+It checks the existing database without changing records or schema.
+
+INSTALLATION
+1. Back up C:\xampp\htdocs\burie-campus-cup.
+2. Copy the contents of this package's burie-campus-cup folder into:
+   C:\xampp\htdocs\burie-campus-cup\
+3. Allow replacement of admin/dashboard.php if Windows asks.
+4. Do not replace config/database.php.
+5. Do not import any SQL file. No migration is required.
+
+OPEN
+http://localhost/burie-campus-cup/admin/data-integrity.php
+
+WHAT IT CHECKS
+- Required tables and record counts.
+- Active teams with more than 20 active players.
+- Teams with multiple active captains.
+- Matches where the same team is both home and away.
+- Duplicate team-pair fixtures within the same season and stage.
+- Lineup team/player consistency and lineup size limits.
+- Match event team/player consistency and goal events without a scorer.
+- Active season count and published news without a title.
+
+SAFETY
+- The report is read-only. It runs SELECT queries only.
+- It does not automatically repair or delete any data.
+- Do not import database/burie_campus_cup.sql. That original file contains DROP TABLE statements.
+- If a check reports an issue, take a database export before making any correction.
